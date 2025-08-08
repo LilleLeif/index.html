@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- ====== SEO / Meta ====== -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Clientflow.agency — Booked meetings or it’s free</title>
+  <meta name="description" content="We book you meetings with ready-to-buy customers — or you don’t pay. Free trial: 10 hand-picked leads + done-for-you outreach. No risk." />
+  <meta name="theme-color" content="#0B0B0C" />
+
+  <!-- Social share -->
+  <meta property="og:title" content="Clientflow.agency — Booked meetings or it’s free" />
+  <meta property="og:description" content="We book you meetings with ready-to-buy customers — or you don’t pay. Free trial: 10 hand-picked leads + done-for-you outreach." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://dummyimage.com/1200x630/0b0b0c/00ff99&text=Clientflow.agency" />
+  <meta property="og:url" content="https://clientflow.agency" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Favicon (lime ‘CF’) -->
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' height='64' width='64' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b0b0c'/%3E%3Ctext x='50%25' y='58%25' font-size='34' text-anchor='middle' fill='%2300ff99' font-family='Arial, Helvetica, sans-serif'%3ECF%3C/text%3E%3C/svg%3E" />
+
+  <!-- ====== GA4 (insert your Measurement ID) ====== -->
+  <!-- Replace G-XXXXXXXXXX with your own -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    // ⬇️ Replace with your GA4 ID
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+
+  <!-- ====== Styles ====== -->
+  <style>
+    :root{
+      --bg:#0b0b0c;
+      --panel:#121214;
+      --muted:#8a8f98;
+      --text:#ffffff;
+      --accent:#00ff99;
+      --accent-weak:#00e08a;
+      --border:#1e1f22;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+      --radius:18px;
+      --radius-sm:12px;
+      --container:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;line-height:1.55}
+    a{color:var(--accent);text-decoration:none}
+    .container{max-width:var(--container);margin:0 auto;padding:0 20px}
+    .btn{display:inline-flex;align-items:center;gap:10px;background:var(--accent);color:#0b0b0c;border:0;padding:14px 22px;border-radius:999px;font-weight:700;box-shadow:var(--shadow);transition:transform .15s ease, filter .15s ease}
+    .btn:hover{transform:translateY(-1px);filter:brightness(1.05)}
+    .btn.outline{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+    .badge{display:inline-block;background:#0f1512;border:1px solid var(--border);color:var(--muted);padding:6px 10px;border-radius:999px;font-size:12px;letter-spacing:.3px}
+
+    header.site{
+      position:sticky;top:0;z-index:40;background:rgba(11,11,12,.6);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)
+    }
+    header .bar{display:flex;align-items:center;justify-content:space-between;height:64px}
+    .logo{display:flex;align-items:center;gap:10px;font-weight:800}
+    .logo-badge{width:28px;height:28px;border-radius:8px;background:var(--accent);color:#0b0b0c;display:grid;place-items:center;font-weight:900}
+    nav a{color:#dfe3ea;margin-left:18px;font-weight:600}
+    nav a:hover{color:#fff}
+
+    /* Hero */
+    .hero{padding:90px 0 40px}
+    .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+    .headline{font-size: clamp(32px, 4vw, 54px);line-height:1.05;margin:0 0 12px}
+    .sub{color:#cfd6df;font-size: clamp(16px, 2.2vw, 20px);margin:0 0 24px}
+    .kpis{display:flex;gap:18px;flex-wrap:wrap;margin:28px 0}
+    .kpi{background:var(--panel);border:1px solid var(--border);padding:12px 16px;border-radius:var(--radius-sm);min-width:160px}
+    .kpi b{color:#fff;font-size:20px}
+    .kpi span{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+    .hero-card{
+      background:radial-gradient(1200px 600px at -10% -10%, rgba(0,255,153,.12), transparent 50%), var(--panel);
+      border:1px solid var(--border);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)
+    }
+    .hero .row{display:flex;gap:12px;flex-wrap:wrap}
+    .note{color:var(--muted);font-size:13px;margin-top:14px}
+
+    /* Promo banner (toggleable) */
+    .promo{background:#0f1512;border-bottom:1px solid var(--border);text-align:center;padding:8px 14px;font-weight:700}
+    .promo b{color:var(--accent)}
+
+    /* Sections */
+    section{padding:70px 0;border-top:1px solid var(--border)}
+    .title{font-size: clamp(26px, 3vw, 36px);margin:0 0 10px}
+    .lead{color:#cfd6df;margin:0 0 26px}
+
+    /* Features / Why choose us */
+    .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .card{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius-sm);padding:18px;transition:transform .15s ease,border-color .15s ease}
+    .card:hover{transform:translateY(-2px);border-color:#23262b}
+    .card .icon{width:38px;height:38px;border-radius:10px;background:#0f1512;border:1px solid var(--border);display:grid;place-items:center;margin-bottom:10px;color:var(--accent);font-weight:900}
+
+    /* As seen on */
+    .logos{display:flex;gap:22px;flex-wrap:wrap;align-items:center}
+    .logo-pill{border:1px solid var(--border);background:var(--panel);padding:10px 14px;border-radius:999px;color:#cfd6df;font-weight:700}
+
+    /* Pricing */
+    .pricing{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .price{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius-sm);padding:20px;display:flex;flex-direction:column;justify-content:space-between}
+    .price h3{margin:0 0 8px}
+    .price .amount{font-size:28px;font-weight:900}
+    .fee-note{color:var(--muted);font-size:12px;margin-top:6px}
+    .price .list{margin:14px 0 18px;padding-left:18px;color:#cfd6df}
+    .price .btn{width:100%;justify-content:center}
+
+    /* How it works */
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .step{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius-sm);padding:18px}
+    .step .num{width:32px;height:32px;border-radius:999px;background:var(--accent);color:#0b0b0c;display:grid;place-items:center;font-weight:900;margin-bottom:10px}
+
+    /* Testimonials */
+    .testis{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .testi{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius-sm);padding:18px;font-style:italic}
+    .testi .name{margin-top:10px;color:#cfd6df;font-style:normal}
+
+    /* Video */
+    .video-wrap{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+    .video-embed{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;background:#0f1512;color:var(--muted);display:grid;place-items:center}
+
+    /* FAQ */
+    .faq{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .q{background:var(--panel);border:1px solid var(--border);border-radius:var(--radius-sm);padding:16px}
+    .q h4{margin:0 0 8px}
+
+    /* Sticky mobile CTA */
+    .sticky-cta{position:fixed;bottom:12px;left:12px;right:12px;z-index:50;display:none}
+    .sticky-cta .btn{width:100%;justify-content:center}
+
+    /* Footer */
+    footer{padding:50px 0;color:var(--muted);text-align:center;border-top:1px solid var(--border)}
+
+    /* Reveal animations */
+    .reveal{opacity:0;transform:translateY(12px);transition:opacity .6s ease, transform .6s ease}
+    .reveal.in{opacity:1;transform:none}
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .hero-grid{grid-template-columns:1fr}
+      .cards{grid-template-columns:1fr 1fr}
+      .pricing{grid-template-columns:1fr 1fr}
+      .steps{grid-template-columns:1fr 1fr}
+      .testis{grid-template-columns:1fr}
+      .faq{grid-template-columns:1fr}
+    }
+    @media (max-width: 640px){
+      nav{display:none}
+      .kpis{gap:12px}
+      .kpi{min-width:unset}
+      .cards,.pricing,.steps{grid-template-columns:1fr}
+      .sticky-cta{display:block}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ====== Promo banner (toggle by removing 'hidden' class) ====== -->
+  <div class="promo" id="promo">
+    ⚡ Spots are limited — we only work with <b>5 clients</b> at a time. Book before Friday to get priority.
+  </div>
+
+  <!-- ====== Header ====== -->
+  <header class="site">
+    <div class="container bar">
+      <div class="logo">
+        <div class="logo-badge">CF</div>
+        <div>Clientflow.agency</div>
+      </div>
+      <nav>
+        <a href="#why">Why us</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#how">How it works</a>
+        <a href="#faq">FAQ</a>
+        <a class="btn" href="https://calendly.com/christian-cilentflow/new-meeting" target="_blank" rel="noopener">Book Free Trial</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ====== Hero ====== -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="reveal">
+        <span class="badge">Booked meetings — or it’s free</span>
+        <h1 class="headline">We get you meetings with ready‑to‑buy customers.</h1>
+        <p class="sub">Free trial: <b>10 hand‑picked leads</b> + done‑for‑you outreach. No contract. Only continue if it works.</p>
+        <div class="kpis">
+          <div class="kpi"><b>48h</b><span>to launch</span></div>
+          <div class="kpi"><b>DFY</b><span>no lift from you</span></div>
+          <div class="kpi"><b>+10%</b><span>performance fee only on wins</span></div>
+        </div>
+        <div class="row">
+          <a class="btn" href="https://calendly.com/christian-cilentflow/new-meeting" target="_blank" rel="noopener">Book Free Trial Now →</a>
+          <a class="btn outline" href="#video">See how it works</a>
+        </div>
+        <p class="note">No risk. If we don’t book you meetings, you don’t pay — simple.</p>
+      </div>
+      <div class="hero-card reveal" aria-hidden="true">
+        <h3 style="margin-top:0;">Why this works</h3>
+        <ul style="margin:12px 0 0 18px;color:#cfd6df">
+          <li>Hyper-targeted ICP + verified decision makers</li>
+          <li>Personalized messaging that gets replies</li>
+          <li>Volume + follow-up + multi-channel touchpoints</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== As seen on ====== -->
+  <section>
+    <div class="container reveal">
+      <p class="lead">Trusted playbooks and tooling</p>
+      <div class="logos">
+        <div class="logo-pill">Shopify</div>
+        <div class="logo-pill">Meta Ads</div>
+        <div class="logo-pill">Google</div>
+        <div class="logo-pill">Klaviyo</div>
+        <div class="logo-pill">LinkedIn</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== Why choose us ====== -->
+  <section id="why">
+    <div class="container">
+      <h2 class="title reveal">Why choose Clientflow.agency</h2>
+      <p class="lead reveal">Done‑for‑you system. Meetings with decision makers. AI‑assisted precision. No risk.</p>
+      <div class="cards">
+        <div class="card reveal">
+          <div class="icon">⚙️</div>
+          <b>Done‑for‑you</b>
+          <p>No extra work for your team — we handle everything.</p>
+        </div>
+        <div class="card reveal">
+          <div class="icon">🎯</div>
+          <b>Decision makers</b>
+          <p>Founder/CEO/Owner only — not interns or support inboxes.</p>
+        </div>
+        <div class="card reveal">
+          <div class="icon">⚡</div>
+          <b>AI‑accelerated</b>
+          <p>Faster research, smarter targeting, better copy at scale.</p>
+        </div>
+        <div class="card reveal">
+          <div class="icon">🛡️</div>
+          <b>No‑risk offer</b>
+          <p>If we don’t deliver booked meetings, you don’t pay.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== Video / Loom placeholder ====== -->
+  <section id="video">
+    <div class="container">
+      <h2 class="title reveal">See it in action</h2>
+      <p class="lead reveal">90 seconds — how we take you from zero to booked meetings.</p>
+      <div class="video-wrap reveal">
+        <!-- Replace the href and iframe src with your Loom link when ready -->
+        <!-- [Insert your Loom video link in this section later] -->
+        <iframe class="video-embed" src="" title="Loom video placeholder"></iframe>
+        <p class="note" style="margin:10px 0 0">Paste your Loom link in the <b>iframe src</b> above when ready.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== Pricing ====== -->
+  <section id="pricing">
+    <div class="container">
+      <h2 class="title reveal">Pricing</h2>
+      <p class="lead reveal">Start with a free trial. Scale up only when you see results.</p>
+      <div class="pricing">
+        <div class="price reveal">
+          <div>
+            <h3>Free Trial</h3>
+            <div class="amount">$0</div>
+            <ul class="list">
+              <li>10 hand‑picked leads</li>
+              <li>Outreach set up for you</li>
+              <li>Launch in 48 hours</li>
+            </ul>
+          </div>
+          <a class="btn" href="https://calendly.com/christian-cilentflow/new-meeting" target="_blank" rel="noopener">Start Free Trial</a>
+          <div class="fee-note">+10% of each sale we helped book</div>
+        </div>
+
+        <div class="price reveal">
+          <div>
+            <h3>Basic</h3>
+            <div class="amount">$1,000 / mo</div>
+            <ul class="list">
+              <li>Consistent lead flow</li>
+              <li>Personalized messaging</li>
+              <li>Weekly reporting</li>
+            </ul>
+          </div>
+          <a class="btn" href="https://calendly.com/christian-cilentflow/new-meeting" target="_blank" rel="noopener">Book a Call</a>
+          <div class="fee-note">+10% of each sale we helped book</div>
+        </div>
+
+        <div class="price reveal">
+          <div>
+            <h3>Standard</h3>
+            <div class="amount">$2,000 / mo</div>
+            <ul class="list">
+              <li>Higher volume outreach</li>
+              <li>Multi‑channel follow‑ups</li>
+              <li>Meeting booking SLA</li>
+            </ul>
+          </div>
+          <a class="btn" href="https://calendly.com/christian-cilentflow/new-meeting" target="_blank" rel="noopener">Book a Call</a>
+          <div class="fee-note">+10% of each sale we helped book</div>
+        </div>
+
+        <div class="price reveal">
+          <div>
+            <h3>Premium</h3>
+            <div class="amount">$3,000 / mo</div>
+            <ul class="list">
+              <li>High volume meetings</li>
+              <li>Custom research & scripts</li>
+              <li>Priority support</li>
+            </ul>
+          </div>
+          <a class="btn" href="https://calendly.com/christian-cilentflow/new-meeting" target="_blank" rel="noopener">Book a Call</a>
+          <div class="fee-note">+10% of each sale we helped book</div>
+        </div>
+      </div>
+      <p class="note">Prefer revenue share only? Ask about performance‑only pilots.</p>
+    </div>
+  </section>
+
+  <!-- ====== How it works ====== -->
+  <section id="how">
+    <div class="container">
+      <h2 class="title reveal">How it works</h2>
+      <div class="steps">
+        <div class="step reveal">
+          <div class="num">1</div>
+          <b>ICP & strategy</b>
+          <p>We define your ideal buyers and the angles that make them reply.</p>
+        </div>
+        <div class="step reveal">
+          <div class="num">2</div>
+          <b>Lead sourcing</b>
+          <p>Verified decision makers only — no junk contacts.</p>
+        </div>
+        <div class="step reveal">
+          <div class="num">3</div>
+          <b>Outreach & follow‑up</b>
+          <p>Personalized at scale with multi‑touch sequences.</p>
+        </div>
+        <div class="step reveal">
+          <div class="num">4</div>
+          <b>Booked meetings</b>
+          <p>We fill your calendar — you close. If we don’t deliver, you don’t pay.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== Testimonials ====== -->
+  <section>
+    <div class="container">
+      <h2 class="title reveal">What clients say</h2>
+      <div class="testis">
+        <div class="testi reveal">
+          “Clientflow got us 5 qualified meetings in 10 days — without us lifting a finger.”
+          <div class="name">— Sarah M., Agency Owner</div>
+        </div>
+        <div class="testi reveal">
+          “We went from an empty pipeline to meetings with dream clients in under 2 weeks.”
+          <div class="name">— James R., E‑commerce Founder</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== FAQ ====== -->
+  <section id="faq">
+    <div class="container">
+      <h2 class="title reveal">FAQ</h2>
+      <div class="faq">
+        <div class="q reveal">
+          <h4>How soon can we start?</h4>
+          <p>We can launch your campaign within 48 hours after a quick kickoff.</p>
+        </div>
+        <div class="q reveal">
+          <h4>What if we don’t get results?</h4>
+          <p>Then you don’t pay. Our promise is simple: booked meetings or it’s free.</p>
+        </div>
+        <div class="q reveal">
+          <h4>Do you only work with e‑commerce?</h4>
+          <p>No. We also work with agencies and other high‑ticket businesses.</p>
+        </div>
+        <div class="q reveal">
+          <h4>What’s the 10% performance fee?</h4>
+          <p>We charge 10% of each sale that comes from a meeting we booked for you.</p>
+        </div>
+        <div class="q reveal">
+          <h4>Can I cancel anytime?</h4>
+          <p>Yes. You’re not locked into a long‑term contract.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Big CTA -->
+  <section>
+    <div class="container reveal" style="text-align:center">
+      <h2 class="title">Ready to fill your calendar?</h2>
+      <p class="lead">Start with a free trial. If we don’t deliver meetings, you don’t pay.</p>
+      <a class="btn" href="https://calendly.com/christian-cilentflow/new-meeting" target="_blank" rel="noopener">Book Free Trial Now →</a>
+      <p class="note" style="margin-top:12px">⚡ Limited spots — we only work with 5 clients at a time.</p>
+    </div>
+  </section>
+
+  <!-- Sticky CTA (mobile) -->
+  <div class="sticky-cta">
+    <a class="btn" href="https://calendly.com/christian-cilentflow/new-meeting" target="_blank" rel="noopener">Book Free Trial</a>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    © 2025 Clientflow.agency — All rights reserved.
+  </footer>
+
+  <!-- ====== Scripts (animations, sticky, small helpers) ====== -->
+  <script>
+    // Reveal on scroll
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      })
+    }, {threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+    // Sticky CTA show/hide on scroll
+    const sticky = document.querySelector('.sticky-cta');
+    let lastY = 0;
+    window.addEventListener('scroll', ()=>{
+      const y = window.scrollY;
+      const down = y > lastY;
+      sticky.style.opacity = (y > 260) ? '1' : '0';
+      sticky.style.transform = (down ? 'translateY(0)' : 'translateY(0)');
+      lastY = y;
+    });
+
+    // Smooth anchor scroll (basic)
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', (e)=>{
+        const id = a.getAttribute('href').slice(1);
+        const el = document.getElementById(id);
+        if(el){
+          e.preventDefault();
+          window.scrollTo({top: el.offsetTop-64, behavior:'smooth'});
+        }
+      })
+    });
+  </script>
+</body>
+</html>
